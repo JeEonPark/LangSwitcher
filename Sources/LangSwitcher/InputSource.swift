@@ -49,6 +49,22 @@ enum InputSource {
         return CFBooleanGetValue(Unmanaged<CFBoolean>.fromOpaque(ptr).takeUnretainedValue())
     }
 
+    /// The input source with this ID, if it is enabled.
+    private static func source(withID id: String) -> TISInputSource? {
+        let filter = [kTISPropertyInputSourceID as String: id] as CFDictionary
+        guard let list = TISCreateInputSourceList(filter, false)?.takeRetainedValue() as? [TISInputSource] else { return nil }
+        return list.first
+    }
+
+    /// Korean, Japanese, Chinese or Vietnamese input methods (the ones macOS half-switches).
+    private static func isCJK(_ id: String) -> Bool {
+        guard let source = source(withID: id),
+              let pointer = TISGetInputSourceProperty(source, kTISPropertyInputSourceLanguages) else { return false }
+        let languages = Unmanaged<CFArray>.fromOpaque(pointer).takeUnretainedValue() as? [String] ?? []
+        guard let first = languages.first else { return false }
+        return ["ko", "ja", "zh", "vi"].contains { first == $0 || first.hasPrefix($0 + "-") }
+    }
+
     /// Returns the input source ID currently in use.
     static func current() -> String? {
         guard let src = TISCopyCurrentKeyboardInputSource()?.takeRetainedValue() else { return nil }
@@ -66,6 +82,14 @@ enum InputSource {
     /// nothing has moved yet) and press a fixed number of times.
     @discardableResult
     static func select(_ id: String) -> Bool {
+        // A CJK source (한, 日…): the focused app is asked to switch, as the Input menu does
+        // (see FocusedAppSelection). Also when it already looks selected: after a half
+        // switch the menu bar shows it while the app still types English, and pressing the
+        // key again repairs it. If that route isn't available, the shortcut cycle below.
+        if isCJK(id), let source = source(withID: id), FocusedAppSelection.select(source) {
+            return true
+        }
+
         guard let from = current() else { return false }
         if from == id { return true }
 
