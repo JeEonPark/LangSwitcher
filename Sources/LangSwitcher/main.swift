@@ -9,6 +9,7 @@ private let kVK_RightCommand: CGKeyCode = 0x36
 private let kVK_RightOption: CGKeyCode  = 0x3D
 private let kVK_RightControl: CGKeyCode = 0x3E
 private let kVK_LeftCommand: CGKeyCode  = 0x37
+private let kVK_LeftControl: CGKeyCode  = 0x3B
 
 // General (left+right combined) modifier masks. The keycode distinguishes left from
 // right; these masks are only used to confirm a press. We avoid the undocumented
@@ -74,6 +75,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                             label: "Left ⌘ → EN", flag: .maskCommand),
             ModifierMapping(keyCode: kVK_RightCommand, inputSourceID: kKorean,
                             label: "Right ⌘ → 한", flag: .maskCommand),
+            ModifierMapping(keyCode: kVK_LeftControl,  inputSourceID: kKorean,
+                            label: "Left ⌃ → 한", flag: .maskControl),
             ModifierMapping(keyCode: kVK_RightOption,  inputSourceID: kJapanese,
                             label: "Right ⌥ → 日", flag: .maskAlternate),
             ModifierMapping(keyCode: kVK_RightControl, inputSourceID: kJapanese,

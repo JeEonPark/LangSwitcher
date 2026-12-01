@@ -9,6 +9,7 @@ Replaces Karabiner (which had laggy/dropped switches).
 |-----|--------|
 | Left ⌘ (tap) | English (ABC) |
 | Right ⌘ (tap) | Korean (2SetKorean) |
+| Left ⌃ (tap) | Korean (2SetKorean) |
 | Right ⌥ (tap) | Japanese (Kotoeri Romaji) |
 | Right ⌃ (tap) | Japanese |
 | ⌘Space | Toggle English ↔ last non-English source |

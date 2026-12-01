@@ -35,6 +35,7 @@ source, the first character you type can still come out in the previous language
 |-----|--------|
 | Left ⌘ (tap) | English (ABC) |
 | Right ⌘ (tap) | Korean (2-Set) |
+| Left ⌃ (tap) | Korean (2-Set) |
 | Right ⌥ (tap) | Japanese (Romaji) |
 | Right ⌃ (tap) | Japanese (Romaji) |
 | ⌘Space | Toggle English ↔ last used non-English source |
